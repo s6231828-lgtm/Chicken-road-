@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secured Access</title>
+    
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #333; /* Dark background */
+            color: #eee;
+        }
+
+        .container {
+            text-align: center;
+            background: #222;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            max-width: 90%; /* Responsive width */
+        }
+
+        .lock-image {
+            width: 250px; /* Bigger image size */
+            height: auto;
+            border: 3px solid #ff0000; /* Red border for emphasis */
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #ffcc00; /* Yellowish color for title */
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .payment-info {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00ff00; /* Green color for payment */
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        #timer {
+            font-size: 4em; /* Even bigger timer font */
+            font-weight: bold;
+            color: #ff4444; /* Brighter red for timer */
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="ccyt.png" alt="Secured" class="lock-image">
+        
+        <h1>Access Restricted!</h1>
+        
+        <div id="timer">05:00</div>
+
+        <div class="payment-info">
+            Pay: ₹ 499
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            let duration = 60 * 5; // 5 minutes in seconds
+            let display = document.querySelector('#timer');
+            startTimer(duration, display);
+        };
+
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            let intervalId = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = 0;
+                    display.textContent = "Time's Up!";
+                    clearInterval(intervalId); 
+                    // Yahan aap kuch aur action add kar sakte hain jab timer khatam ho jaye
+                }
+            }, 1000); 
+        }
+    </script>
+</body>
+</html>
